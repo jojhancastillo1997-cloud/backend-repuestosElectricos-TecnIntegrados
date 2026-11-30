@@ -1,25 +1,35 @@
 const express = require('express')
 const app = express()
 const dotenv = require('dotenv')
+const routerPrueba = require('./routes/prueba.routes')
 const cors = require('cors')
-require('dotenv').config()
+//configuracion de dotenv
+dotenv.config()
+const dbConnection = require('./config/db')
 
-//configuracion del dotenv
-// dotenv.config()
-// const dbConnection = require('./config/db')
+//Variable de entorno del puerto
+const PUERTO = process.env.PUERTO
+
+//funcion que conecta a la base de datos
+dbConnection()
 
 
-const PORT = process.env.PORT || 3000;
+// configuracion de express obligarioa para poder usar las peticiones correctamente
+app.use(express.json())
+app.use('/api', routerPrueba)
+// app.use(cors())
 
-// Middlewares para JSON y CORS
-app.use(cors());
-app.use(express.json());
+// // Ruta de prueba
+// app.get('/api/prueba', (peticion, respuesta) => {
+//     respuesta.json({ 
+//         msg: 'Prueba de traer informacion ejecutada'
+//     });
+// });
 
-// Ruta de prueba
-app.get('/', (req, res) => {
-    res.json({ ok: true, mensaje: 'API Repuestos Eléctricos funcionando' });
-});
-
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
+app.listen(PUERTO, () => {
+    try{
+        console.log('Conectado al puerto', PUERTO)
+    } catch(error){
+        console.error('Error conectandose al servidor', error.message)
+    }
+})
