@@ -6,6 +6,11 @@ const userSchema = new mongoose.Schema({
         required: true,
         unique: true
     },
+    correo:{
+        type: String,
+        required: true,
+        unique: true
+    },
     cedula: {
         type: Number,
         required: true
