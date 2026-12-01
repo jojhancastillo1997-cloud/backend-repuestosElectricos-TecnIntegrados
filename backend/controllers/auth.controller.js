@@ -2,14 +2,17 @@ const User = require('./../models/User')
 
 const registrar = async(peticion, respuesta) => {
     try{
-        const nombre = peticion.body.nombre
-        const cedula = peticion.body.cedula
-        const contraseña = peticion.body.contraseña
+        // const nombre = peticion.body.nombre
+        // const cedula = peticion.body.cedula
+        // const contraseña = peticion.body.contraseña
+
+        const { nombre, correo, cedula, contraseña} = peticion.body
 
         let user = new User({
-            nombre: nombre,
-            cedula: cedula,
-            contraseña: contraseña
+            nombre,
+            correo,
+            cedula,
+            contraseña
         })
 
         await user.save()
