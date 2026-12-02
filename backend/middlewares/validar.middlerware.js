@@ -5,6 +5,10 @@ module.exports = (peticion, respuesta, next) =>{
 
     if(!errores.isEmpty()) {
 
-        return respuesta.status(404)
+        return respuesta.status(404).json({
+            msg: errores.array()
+        })
     }
+
+    next()
 }
