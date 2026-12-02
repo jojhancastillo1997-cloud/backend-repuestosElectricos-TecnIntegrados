@@ -8,7 +8,13 @@ const registrar = async(peticion, respuesta) => {
 
         const { nombre, correo, cedula, contraseña} = peticion.body
 
-        let user = new User({
+        let user = await User.findOne({correo: correo })
+
+        if(user) return respuesta.status(400).json({
+            msg: 'Oye, el usuario ya existe en la base de datos'
+        })
+
+        user = new User({
             nombre,
             correo,
             cedula,
@@ -28,8 +34,25 @@ const registrar = async(peticion, respuesta) => {
     }
 }
 
-const login = async(ProcessingInstruction, respuesta) => {
+const login = async(peticion, respuesta) => {
     try{
+        const {  correo, contraseña } =peticion.body
+
+        let user = await User.findOne({ correo: correo })
+
+        if(!user) return respuesta.status(404).json({
+            msg: 'Oye! el usuario no fue encontrado'
+        })
+
+        if(user.contraseña !== contraseña){
+            return respuesta.status(400).json({
+                msg: 'LA CONTRASEÑA NO COINCIDE'
+            })
+        }
+
+        return respuesta.status(200).json({
+            msg: 'inicio de sesion fue correcto'
+        })
 
     } catch(error) {
         return respuesta.status(500).json({
