@@ -7,6 +7,6 @@ const validator = require('./../middlewares/validar.middlerware')
 const { registrar, login } = require('./../controllers/auth.controller')
 
 router.post('/registrar', validacionRegistrar, validador, registrar)
-router.post('/login', validacionLogin, validador, login)
+router.get('/login', validacionLogin, validador, login)
 
 module.exports = router
