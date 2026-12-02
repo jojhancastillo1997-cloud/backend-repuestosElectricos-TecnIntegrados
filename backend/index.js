@@ -17,7 +17,7 @@ dbConnection()
 // configuracion de express obligarioa para poder usar las peticiones correctamente
 app.use(express.json())
 app.use('/api', routerPrueba)
-app.use('/api', authRouter)
+app.use('/api/users', authRouter)
 // app.use(cors())
 
 // Ruta de prueba
