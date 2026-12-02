@@ -51,7 +51,7 @@ const login = async(peticion, respuesta) => {
         }
 
         return respuesta.status(200).json({
-            msg: 'inicio de sesion fue exitoso'
+            msg: 'inicio de sesion fue exitoso.'
         })
 
     } catch(error) {
